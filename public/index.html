@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRỢ LÝ PHÂN TÍCH KINH DOANH — THẾ GIỚI DI ĐỘNG (TGDĐ)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFD400' stroke='%23111111' stroke-width='2.5'/%3E%3Ccircle cx='34' cy='17' r='4.2' fill='%23111111'/%3E%3Cpath d='M22 28c4-3 10-3.5 14-1l6 4c1.2.8 1.2 2.6 0 3.4-1 .6-2.3.5-3.2-.2l-3.6-2.4-1.8 7 6.2 5.4c1 .9.9 2.6-.2 3.4-.9.7-2.2.6-3.1-.2l-7.1-6.3-3.8 6.8c-.7 1.2-2.2 1.6-3.3.9-1-.7-1.4-2-.8-3.1l5-9 1.4-6-3.5 2-2.6 4.4c-.7 1.1-2.1 1.4-3.1.8-1-.7-1.4-2-.7-3.1l3.3-5.6c.4-.6.9-1 1.5-1.3z' fill='%23111111'/%3E%3Ccircle cx='48' cy='21' r='2.3' fill='%23111111'/%3E%3Ccircle cx='51.5' cy='28.5' r='2' fill='%23111111'/%3E%3Ccircle cx='49.5' cy='36.5' r='1.8' fill='%23111111'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/css/app.css?v=20261217c" />
+  <script src="/static/vendor/echarts.min.js?v=20261217c"></script>
+</head>
+<body>
+  <div class="app-root">
+    <!-- ==================== SIGNATURE TGDD YELLOW HEADER ==================== -->
+    <header class="tgdd-banner">
+      <div class="tgdd-banner-top">
+        <div class="tgdd-brand-group" id="btn-brand-home" title="Về Trang chào TGDĐ">
+          <!-- Exact Thế Giới Di Động White Rounded Logo Badge (explicit SVG width/height) -->
+          <div class="tgdd-logo-badge" aria-label="Logo Thế Giới Di Động">
+            <svg viewBox="0 0 132 72" width="92" height="50" class="tgdd-logo-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="66" cy="24.5" r="17.5" fill="#FFD400" />
+              <circle cx="67.2" cy="14.6" r="2.7" fill="#111111" />
+              <path d="M59.2 21.8c2.6-2 6.4-2.4 9.1-.8l3.9 2.6c.8.5.8 1.7 0 2.3-.6.4-1.5.4-2.1-.1l-2.3-1.6-1.1 4.5 4 3.6c.7.6.6 1.7-.1 2.2-.6.5-1.5.4-2.1-.1l-4.6-4.1-2.5 4.4c-.4.8-1.4 1-2.1.6-.7-.4-.9-1.3-.5-2l3.2-5.8.9-3.9-2.2 1.3-1.7 2.8c-.4.7-1.4.9-2 .5-.7-.4-.9-1.3-.5-2l2.1-3.6c.2-.4.6-.7 1-.9z" fill="#111111" />
+              <circle cx="75.5" cy="16.8" r="1.45" fill="#111111" />
+              <circle cx="77.9" cy="21.5" r="1.35" fill="#111111" />
+              <circle cx="77.1" cy="26.6" r="1.2" fill="#111111" />
+              <circle cx="74.3" cy="30.8" r="1.05" fill="#111111" />
+              <text x="66" y="60.5" text-anchor="middle" fill="#111111" font-family="'Segoe UI', 'Inter', Arial, sans-serif" font-size="15" font-weight="900" letter-spacing="-0.45">thegioididong</text>
+            </svg>
+          </div>
+
+          <div class="tgdd-heading-block">
+            <h1 class="tgdd-main-title">TRỢ LÝ PHÂN TÍCH KINH DOANH — THẾ GIỚI DI ĐỘNG</h1>
+            <p class="tgdd-main-subtitle">Dựa trên kho dữ liệu sạch 80 cửa hàng thí điểm (01/01/2024 – 31/12/2025)</p>
+          </div>
+        </div>
+
+        <div class="tgdd-header-right">
+          <span class="tgdd-status-chip" title="Kho dữ liệu sạch 7 bảng đã nạp sẵn và đối soát 0 VNĐ">
+            <span class="pulse-dot"></span>
+            Dữ liệu sạch 2024–2025
+          </span>
+          <button type="button" class="tgdd-ai-btn" id="btn-open-ai-settings" title="Cấu hình Gemini AI">
+            <span class="ai-spark">✦</span>
+            <span id="ai-mode-label">Gemini AI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Folder-Style Soft-Yellow / Crisp-Cream Tabs -->
+      <nav class="tgdd-folder-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="folder-tab active" data-module="welcome">
+          <span>Trang chào</span>
+        </button>
+        <button type="button" class="folder-tab" data-module="chat">
+          <span>AI Agent Trợ lý</span>
+        </button>
+        <button type="button" class="folder-tab" data-module="dashboard">
+          <span>Dashboard &amp; Dữ liệu KPI</span>
+        </button>
+        <button type="button" class="folder-tab" data-module="reports">
+          <span>Báo cáo kinh doanh</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <main class="workspace">
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- ==================== PAGE 1: TRANG XIN CHÀO (DEDICATED WELCOME PAGE) ==================== -->
+      <section id="mod-welcome" class="module-view active">
+        <div class="welcome-page-card">
+          <div class="welcome-center-box">
+            <!-- Small, Cute Animated Waving Yellow Robot (explicit 106x94 size!) -->
+            <div class="welcome-robot-wrap" aria-hidden="true">
+              <svg viewBox="0 0 196 172" width="106" height="94" class="robot-mascot-svg" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="92" cy="86" r="62" fill="#FFF3B0" opacity="0.72" />
+                <circle cx="92" cy="86" r="46" fill="#FFE66D" opacity="0.45" />
+                <ellipse cx="92" cy="156" rx="33" ry="6.2" fill="#E5D38A" opacity="0.65" class="robot-shadow" />
+
+                <g class="robot-float-body">
+                  <!-- Antenna -->
+                  <line x1="92" y1="22" x2="92" y2="38" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="92" cy="17" r="7.5" fill="#FFD400" stroke="#1A1A1A" stroke-width="3.4" />
+                  <circle cx="89.5" cy="14.5" r="2.2" fill="#FFFDF5" />
+
+                  <!-- Little Ears -->
+                  <rect x="37" y="57" width="10" height="20" rx="5" fill="#FFE14D" stroke="#1A1A1A" stroke-width="3.2" />
+                  <rect x="137" y="57" width="10" height="20" rx="5" fill="#FFE14D" stroke="#1A1A1A" stroke-width="3.2" />
+
+                  <!-- Left Resting Arm -->
+                  <g class="robot-left-arm">
+                    <path d="M56 109 Q42 114 42 126" fill="none" stroke="#1A1A1A" stroke-width="14.5" stroke-linecap="round" />
+                    <path d="M56 109 Q42 114 42 126" fill="none" stroke="#FFD400" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="42" cy="128" r="6.4" fill="#FFF2A6" stroke="#1A1A1A" stroke-width="3" />
+                  </g>
+
+                  <!-- Right Actively Waving Arm -->
+                  <g class="robot-wave-arm">
+                    <path d="M128 109 Q150 102 158 75" fill="none" stroke="#1A1A1A" stroke-width="14.8" stroke-linecap="round" />
+                    <path d="M128 109 Q150 102 158 75" fill="none" stroke="#FFD400" stroke-width="8.2" stroke-linecap="round" />
+                    <circle cx="159" cy="71" r="7.6" fill="#FFF2A6" stroke="#1A1A1A" stroke-width="3.2" />
+                    <g class="robot-sparkles">
+                      <path d="M168 53 Q175 56 177 64" fill="none" stroke="#1A1A1A" stroke-width="2.3" stroke-linecap="round" opacity="0.6" />
+                      <path d="M174 47 Q183 51 185 61" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" opacity="0.38" />
+                      <path d="M174 75 L176 80 L181 82 L176 84 L174 89 L172 84 L167 82 L172 80 Z" fill="#F59E0B" />
+                    </g>
+                  </g>
+
+                  <!-- Feet -->
+                  <rect x="67" y="135" width="17" height="12.5" rx="6" fill="#1A1A1A" />
+                  <rect x="100" y="135" width="17" height="12.5" rx="6" fill="#1A1A1A" />
+
+                  <!-- Torso -->
+                  <rect x="54" y="95" width="76" height="44" rx="18" fill="#FFD400" stroke="#1A1A1A" stroke-width="3.6" />
+                  <path d="M64 102 Q92 99 120 102" fill="none" stroke="#FFF7C2" stroke-width="3" stroke-linecap="round" opacity="0.82" />
+                  <rect x="68" y="106" width="48" height="23" rx="10" fill="#FFFDF5" stroke="#1A1A1A" stroke-width="3" />
+                  <circle cx="82" cy="117.5" r="3.4" fill="#FFD400" stroke="#1A1A1A" stroke-width="2" />
+                  <rect x="91" y="114.5" width="16" height="6" rx="3" fill="#1A1A1A" />
+
+                  <!-- Rounded Head -->
+                  <rect x="46" y="36" width="92" height="63" rx="26" fill="#FFD400" stroke="#1A1A1A" stroke-width="3.8" />
+                  <path d="M64 44 Q92 40 118 44" fill="none" stroke="#FFF9D1" stroke-width="3.5" stroke-linecap="round" opacity="0.88" />
+                  <rect x="57" y="48" width="70" height="40" rx="16" fill="#1A1A1A" />
+
+                  <!-- Sparkling Blinking Eyes -->
+                  <g class="robot-eyes">
+                    <circle cx="77" cy="65.5" r="6.8" fill="#FFD400" />
+                    <circle cx="79.2" cy="63.2" r="2.5" fill="#FFFFFF" />
+                    <circle cx="74.5" cy="68.2" r="1.2" fill="#FFFFFF" />
+                    <circle cx="107" cy="65.5" r="6.8" fill="#FFD400" />
+                    <circle cx="109.2" cy="63.2" r="2.5" fill="#FFFFFF" />
+                    <circle cx="104.5" cy="68.2" r="1.2" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Rosy Cheeks & Happy Smile -->
+                  <ellipse cx="66.5" cy="74.8" rx="4.8" ry="2.7" fill="#FF8FA3" opacity="0.8" />
+                  <ellipse cx="117.5" cy="74.8" rx="4.8" ry="2.7" fill="#FF8FA3" opacity="0.8" />
+                  <path d="M84 74 Q92 81.8 100 74" fill="none" stroke="#FFD400" stroke-width="3.2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <h2 class="welcome-title">Xin chào! Tôi là Robot Trợ lý Phân tích Kinh doanh TGDĐ</h2>
+            <p class="welcome-subtitle">
+              Hỏi tôi bất kỳ câu hỏi kinh doanh nào bằng tiếng Việt tự nhiên. Mọi con số đều được truy xuất trực tiếp từ kho dữ liệu sạch 80 cửa hàng (2024–2025) và đối soát 100%.
+            </p>
+
+            <div class="welcome-cta-row">
+              <button type="button" class="btn-start-chat" id="btn-start-chat">
+                <span>Bắt đầu đặt câu hỏi</span>
+                <span class="cta-arrow">➜</span>
+              </button>
+              <button type="button" class="btn-outline-warm" id="btn-welcome-dashboard">
+                Xem Dashboard KPI
+              </button>
+            </div>
+
+            <div class="welcome-highlights">
+              <div class="hl-pill">📊 1.256.503 giao dịch sạch</div>
+              <div class="hl-pill">🏪 80 cửa hàng (2024–2025)</div>
+              <div class="hl-pill">🛡️ Đối soát số liệu 100%</div>
+              <div class="hl-pill">💡 Insight bán lẻ thực chiến</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: TRANG HỎI ĐÁP AI AGENT (DEDICATED Q&A PAGE) ==================== -->
+      <section id="mod-chat" class="module-view">
+        <div class="chat-page-card" id="chat-page-card">
+          <div class="chat-top-strip">
+            <div class="chat-top-left">
+              <div class="mini-robot-badge" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="32" y1="8" x2="32" y2="16" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="round"/>
+                  <circle cx="32" cy="7" r="4" fill="#FFD400" stroke="#1A1A1A" stroke-width="2.6"/>
+                  <rect x="13" y="16" width="38" height="28" rx="11" fill="#FFD400" stroke="#1A1A1A" stroke-width="3"/>
+                  <rect x="19" y="22" width="26" height="16" rx="7" fill="#1A1A1A"/>
+                  <circle cx="27" cy="29.5" r="2.7" fill="#FFD400"/>
+                  <circle cx="37" cy="29.5" r="2.7" fill="#FFD400"/>
+                  <path d="M28.5 34 Q32 37 35.5 34" fill="none" stroke="#FFD400" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="chat-top-title">Hỏi đáp với Robot Trợ lý TGDĐ</div>
+                <div class="chat-top-sub">Nhập câu hỏi bất kỳ về doanh thu, lãi gộp, khung giờ, khách hàng, khuyến mãi &amp; bán kèm</div>
+              </div>
+            </div>
+            <div class="chat-top-actions">
+              <label class="soft-switch" title="Bật/tắt phân tích & diễn giải chuyên sâu bằng Gemini AI">
+                <input type="checkbox" id="chat-use-llm" checked />
+                <span class="soft-switch-track"></span>
+                <span class="soft-switch-label">Gemini AI</span>
+              </label>
+              <button type="button" class="btn-soft-yellow" id="btn-back-welcome">← Trang chào</button>
+              <button type="button" class="btn-soft-yellow" id="btn-chat-clear">↺ Làm mới</button>
+            </div>
+          </div>
+
+          <!-- Chat Stream (Empty starter prompt strip OR live conversation bubbles) -->
+          <div class="chat-messages" id="chat-messages"></div>
+
+          <!-- Signature Black-Bordered Rounded Ask Bar -->
+          <div class="chat-composer-zone">
+            <form class="tgdd-search-bar" id="chat-form">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Nhập câu hỏi bất kỳ (VD: Tháng nào bán được nhiều nhất trong năm 2025?)..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-ask-now" id="btn-chat-send">
+                <span>Hỏi ngay</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: DASHBOARD & DỮ LIỆU KPI ==================== -->
+      <section id="mod-dashboard" class="module-view">
+        <div class="card filter-card">
+          <div class="filter-row">
+            <div class="f-field">
+              <label for="dash-year">Năm</label>
+              <select id="dash-year"><option value="">Tất cả (2024–2025)</option></select>
+            </div>
+            <div class="f-field">
+              <label for="dash-quarter">Quý</label>
+              <select id="dash-quarter"><option value="">Tất cả các quý</option></select>
+            </div>
+            <div class="f-field">
+              <label for="dash-region">Khu vực</label>
+              <select id="dash-region"><option value="">Toàn quốc</option></select>
+            </div>
+            <div class="f-field">
+              <label for="dash-size">Quy mô CH</label>
+              <select id="dash-size"><option value="">Tất cả quy mô</option></select>
+            </div>
+            <div class="f-field">
+              <label for="dash-category">Ngành hàng</label>
+              <select id="dash-category"><option value="">Tất cả ngành hàng</option></select>
+            </div>
+            <div class="f-field">
+              <label for="dash-store">Cửa hàng</label>
+              <select id="dash-store"><option value="">Tất cả 80 CH</option></select>
+            </div>
+            <div class="f-field">
+              <label for="dash-granularity">Thời gian</label>
+              <select id="dash-granularity">
+                <option value="month" selected>Theo Tháng</option>
+                <option value="quarter">Theo Quý</option>
+                <option value="year">Theo Năm</option>
+              </select>
+            </div>
+            <div class="f-actions">
+              <button type="button" class="btn btn-tgdd" id="btn-dash-apply">Áp dụng</button>
+              <button type="button" class="btn btn-soft" id="btn-dash-reset">Đặt lại</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dash-state-banner"></div>
+        <div class="kpi-grid-4" id="dash-kpi-primary"></div>
+        <div class="kpi-strip-4" id="dash-kpi-secondary"></div>
+
+        <div class="subtab-bar" id="dash-subtabs">
+          <button type="button" class="subtab-btn active" data-subtab="overview">Tài chính &amp; Top/Bottom 3 CH</button>
+          <button type="button" class="subtab-btn" data-subtab="promo">Hiệu quả Khuyến mãi</button>
+          <button type="button" class="subtab-btn" data-subtab="crosssell">Bán kèm, Ca Tối &amp; Trả góp 0%</button>
+          <button type="button" class="subtab-btn" data-subtab="audit">Kiểm toán Áp mã POS</button>
+        </div>
+
+        <!-- Subtab 1 -->
+        <div id="dash-sub-overview" class="subtab-panel active">
+          <div class="grid-2-wide">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Diễn biến Doanh thu thuần, Lợi nhuận gộp &amp; Biên gộp</h3>
+                  <p class="card-sub">Tính trực tiếp theo bộ lọc đang chọn</p>
+                </div>
+                <button type="button" class="btn-ask-ai" data-ask="So sánh doanh thu thuần và lợi nhuận gộp năm 2025 so với năm 2024?">💬 Hỏi AI</button>
+              </div>
+              <div id="chart-dash-trend" class="chart-box-lg"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Doanh thu &amp; Biên lợi nhuận theo Ngành hàng</h3>
+                  <p class="card-sub">Phân tách thiết bị chính và nhóm bán kèm biên cao</p>
+                </div>
+                <button type="button" class="btn-ask-ai" data-ask="Ngành hàng nào có biên lợi nhuận gộp cao nhất và thấp nhất toàn hệ thống?">💬 Hỏi AI</button>
+              </div>
+              <div id="chart-dash-category" class="chart-box-lg"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Bảng tổng hợp Ngành hàng</h3>
+                <p class="card-sub">Doanh thu thuần, Giá vốn (COGS), Lợi nhuận gộp (Pre-Rebate) và Biên gộp</p>
+              </div>
+            </div>
+            <div class="tbl-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ngành hàng</th><th>Nhóm</th><th class="num">Doanh thu thuần</th><th class="num">Tỷ trọng DT</th>
+                    <th class="num">Giá vốn</th><th class="num">Lợi nhuận gộp</th><th class="num">Tỷ trọng LG</th>
+                    <th class="num">Biên gộp</th><th class="num">Sản lượng</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-category-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Top 3 &amp; Bottom 3 Cửa hàng</h3>
+                <p class="card-sub" id="dash-store-criterion-desc">Chọn tiêu chí xếp hạng cửa hàng</p>
+              </div>
+              <div class="inline-controls">
+                <select id="dash-store-metric">
+                  <option value="gross_profit" selected>Lợi nhuận gộp (VNĐ)</option>
+                  <option value="net_revenue">Doanh thu thuần (VNĐ)</option>
+                  <option value="gross_margin_pct">Biên lợi nhuận gộp (%)</option>
+                  <option value="acc_adj_diff_pp">Bán kèm PK chuẩn hóa (O–E)</option>
+                  <option value="priority_score">Điểm ưu tiên can thiệp (E/F)</option>
+                </select>
+                <button type="button" class="btn-ask-ai" data-ask="Cửa hàng nào đang có hiệu quả kinh doanh thấp và cần ưu tiên can thiệp?">💬 Hỏi AI</button>
+              </div>
+            </div>
+            <div class="grid-2-eq">
+              <div class="spotlight-panel spotlight-top">
+                <div class="spotlight-header">🏆 Top 3 Cửa hàng dẫn đầu</div>
+                <div id="dash-top3-stores"></div>
+              </div>
+              <div class="spotlight-panel spotlight-bottom">
+                <div class="spotlight-header">⚠️ Bottom 3 Cửa hàng thấp nhất</div>
+                <div id="dash-bottom3-stores"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2-eq">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Doanh thu TB / Cửa hàng theo Khu vực &amp; Quy mô</h3>
+              <div id="chart-dash-region" class="chart-box-md"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">Tra cứu 80 Cửa hàng</h3>
+                <input type="text" id="dash-store-search" class="input-pill" placeholder="Tìm TGDD038, Hà Nội..." />
+              </div>
+              <div class="tbl-scroll tbl-max-h">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>#</th><th>Cửa hàng</th><th>Vùng / Quy mô</th><th class="num">Doanh thu</th><th class="num">Lãi gộp</th><th class="num">GM%</th><th class="num">PK Adj</th><th class="num">ƯT</th></tr>
+                  </thead>
+                  <tbody id="dash-all-stores-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 2: Promo -->
+        <div id="dash-sub-promo" class="subtab-panel">
+          <div class="card filter-card">
+            <div class="inline-controls">
+              <label for="promo-method">Phương pháp:</label>
+              <select id="promo-method">
+                <option value="did" selected>DiD (Có đối chứng)</option>
+                <option value="its">ITS-Forecast (Đường cơ sở lịch sử)</option>
+              </select>
+              <label for="promo-rebate">Độ nhạy Rebate hãng:</label>
+              <select id="promo-rebate">
+                <option value="0" selected>0% (Pre-Rebate)</option>
+                <option value="0.02">+2% COGS</option>
+                <option value="0.04">+4% COGS</option>
+              </select>
+              <button type="button" class="btn-ask-ai" data-ask="Chương trình Siêu sale 9.9 năm 2025 có lời không?">💬 Hỏi AI về KM</button>
+            </div>
+          </div>
+          <div id="promo-alert-banner"></div>
+          <div class="grid-2-wide">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Lãi gộp tăng thêm thực (IncGP) — 20 Chiến dịch</h3>
+              <div id="chart-promo-incgp" class="chart-box-xl"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Tổng hợp 4 Loại Chương trình</h3>
+              <div id="chart-promo-types" class="chart-box-md"></div>
+              <div class="tbl-scroll" style="margin-top:12px">
+                <table class="data-table">
+                  <thead><tr><th>Loại KM</th><th class="num">Đợt (Lỗ)</th><th class="num">Chi phí CK</th><th class="num">IncGP</th><th class="num">ROI</th></tr></thead>
+                  <tbody id="promo-type-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="tbl-scroll tbl-max-h">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Mã</th><th>Chương trình</th><th>Loại</th><th class="num">Giảm</th><th class="num">Chi phí CK</th><th class="num">IncSales</th><th class="num">IncGP</th><th class="num">PullFwd%</th><th class="num">Rebate HV</th><th>Song song</th><th>Quyết định</th></tr>
+                </thead>
+                <tbody id="promo-campaigns-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 3: Cross-sell -->
+        <div id="dash-sub-crosssell" class="subtab-panel">
+          <div class="grid-2-eq">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Bán kèm theo Ca làm việc (Sáng / Chiều / Tối)</h3>
+              <div id="chart-shift-attach" class="chart-box-md"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Phân rã Phương sai R² (% giải thích bán kèm)</h3>
+              <div id="chart-variance-r2" class="chart-box-md"></div>
+            </div>
+          </div>
+          <div class="grid-2-eq">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Hình thức Thanh toán &amp; Trả góp 0%</h3>
+                  <p class="card-sub" id="exact-sku-summary-note"></p>
+                </div>
+              </div>
+              <div class="tbl-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Phương thức</th><th class="num">Đơn chính</th><th class="num">AOV</th><th class="num">≥15tr</th><th class="num">PK%</th><th class="num">BHMR%</th><th class="num">Đổi trả</th></tr></thead>
+                  <tbody id="payment-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Top Luật Kết hợp Giỏ hàng (MBA)</h3>
+              <div class="tbl-scroll tbl-max-h">
+                <table class="data-table">
+                  <thead><tr><th>Luật (A ⇒ B)</th><th class="num">Số đơn</th><th class="num">Conf%</th><th class="num">Lift</th><th class="num">Lãi gộp B</th></tr></thead>
+                  <tbody id="mba-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 4: Audit -->
+        <div id="dash-sub-audit" class="subtab-panel">
+          <div id="audit-alert-banner"></div>
+          <div class="grid-2-wide">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Control Chart Kiểm toán Áp mã (80 Cửa hàng)</h3>
+              <div id="chart-audit-control" class="chart-box-lg"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px">Cửa hàng Bất thường (Lỗi cấu hình POS)</h3>
+              <div class="tbl-scroll tbl-max-h">
+                <table class="data-table">
+                  <thead><tr><th>Cửa hàng</th><th>Vùng / Quy mô</th><th class="num">Dòng lỗi</th><th class="num">Tỷ lệ OOS</th><th class="num">Z-score</th><th class="num">Thiệt hại</th></tr></thead>
+                  <tbody id="audit-outliers-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px">Mẫu Giao dịch Vi phạm Thực tế</h3>
+            <div class="tbl-scroll">
+              <table class="data-table">
+                <thead><tr><th>Mã GD</th><th>Ngày</th><th>CH / NV</th><th>Chiến dịch</th><th>Sản phẩm</th><th class="num">Tiền sai</th><th>Phân loại</th></tr></thead>
+                <tbody id="audit-samples-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: BÁO CÁO & XUẤT FILE ==================== -->
+      <section id="mod-reports" class="module-view">
+        <div class="card filter-card">
+          <div class="report-toolbar">
+            <div class="inline-controls">
+              <select id="rep-year"><option value="">Tất cả năm (2024–2025)</option></select>
+              <select id="rep-region"><option value="">Toàn quốc</option></select>
+              <button type="button" class="btn btn-soft" id="btn-rep-refresh">↻ Cập nhật</button>
+            </div>
+            <div class="export-buttons">
+              <button type="button" class="btn btn-tgdd" data-export="docx">⬇ Word (.docx)</button>
+              <button type="button" class="btn btn-success" data-export="xlsx">⬇ Excel (.xlsx)</button>
+              <button type="button" class="btn btn-soft" data-export="html">⬇ HTML</button>
+              <button type="button" class="btn btn-soft" data-export="md">⬇ Markdown</button>
+            </div>
+          </div>
+        </div>
+        <div class="card report-sheet" id="report-preview-container">
+          <div class="loading-box">Đang tổng hợp báo cáo kinh doanh TGDĐ...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== AI ENGINE CONFIG MODAL ==================== -->
+  <div class="modal-backdrop" id="ai-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>✦ Cấu hình Gemini AI — Thế Giới Di Động</h3>
+        <button type="button" class="icon-btn" id="btn-close-ai-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-callout">
+          Hệ thống tự động truy vấn số liệu thực từ <strong>Python/Pandas</strong> trước khi gửi sang <strong>Gemini</strong> diễn đạt insight thực tế bằng tiếng Việt và đối soát chống bịa số 100%.
+        </div>
+        <div class="f-field" style="margin-top:14px">
+          <label for="ai-api-key-input">Gemini API Key (để trống nếu giữ nguyên khóa hiện tại)</label>
+          <input type="password" id="ai-api-key-input" placeholder="Nhập khóa API mới nếu cần đổi..." />
+        </div>
+        <div class="f-field" style="margin-top:10px">
+          <label for="ai-model-select">Mô hình Gemini</label>
+          <select id="ai-model-select">
+            <option value="gemini-flash-latest" selected>gemini-flash-latest (Khuyên dùng)</option>
+            <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Nhanh)</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            <option value="gemini-pro-latest">gemini-pro-latest</option>
+          </select>
+        </div>
+        <div id="ai-config-status" class="modal-status-msg"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" id="btn-clear-ai-key">Dùng chế độ Offline</button>
+        <button type="button" class="btn btn-tgdd" id="btn-save-ai-config">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js?v=20261217c"></script>
+  <script src="/static/js/charts.js?v=20261217c"></script>
+  <script src="/static/js/dashboard.js?v=20261217c"></script>
+  <script src="/static/js/chat.js?v=20261217c"></script>
+  <script src="/static/js/reports.js?v=20261217c"></script>
+  <script src="/static/js/app.js?v=20261217c"></script>
+</body>
+</html>
